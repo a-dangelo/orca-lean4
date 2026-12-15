@@ -1,0 +1,5 @@
+node_modules/
+.orca/
+.lake/
+.beam/
+.DS_Store

@@ -1,0 +1,116 @@
+{
+  "manifestVersion": 2,
+  "id": "lean4",
+  "name": "Lean 4",
+  "version": "0.1.0",
+  "description": "Lean 4 editor for Orca with LSP navigation, hover types, diagnostics, Unicode input, live InfoView, and optional lean-beam integration.",
+  "license": "Apache-2.0",
+  "engines": {
+    "orca": ">=1.4.257"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "settings:own" },
+    { "kind": "storage:own" }
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "lean4-editor",
+        "title": "Lean 4",
+        "extensions": [".lean"],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "text",
+        "frame": "isolated"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "lean4-status",
+        "text": "Lean 4",
+        "icon": "code",
+        "tone": "neutral",
+        "tooltip": "Lean 4 Language Server (click to restart)",
+        "command": "lean4.restartServer"
+      }
+    ],
+    "commands": [
+      {
+        "id": "lean4.restartServer",
+        "title": "Lean 4: Restart Language Server",
+        "when": "workspace"
+      },
+      {
+        "id": "lean4.restartFile",
+        "title": "Lean 4: Restart Active File",
+        "when": "workspace"
+      },
+      {
+        "id": "lean4.toggleInfoView",
+        "title": "Lean 4: Toggle InfoView",
+        "when": "workspace"
+      },
+      {
+        "id": "lean4.probeWithBeam",
+        "title": "Lean 4: Probe at Cursor (lean-beam)",
+        "when": "workspace"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "lean4.toggleInfoView",
+        "key": "Mod+Shift+I",
+        "when": "workspace"
+      },
+      {
+        "command": "lean4.restartFile",
+        "key": "Mod+Shift+R",
+        "when": "workspace"
+      }
+    ],
+    "events": [
+      { "on": "workspace.changed" },
+      { "on": "workspace.removed" },
+      { "on": "editor.typography.changed" }
+    ],
+    "hooks": [
+      { "event": "editor.save.before", "onError": "pass" }
+    ],
+    "settings": [
+      {
+        "key": "serverCommand",
+        "title": "Lean Language Server Command",
+        "description": "Optional override for the Lean language server command (defaults to `lake env lean --server`).",
+        "type": "string",
+        "default": "",
+        "placeholder": "lake env lean --server"
+      },
+      {
+        "key": "enableBeam",
+        "title": "Enable lean-beam Fast Path",
+        "description": "Use installed `lean-beam` for speculative tactic probes and fast checkpoints when available.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "unicodeInput",
+        "title": "Enable Backslash Unicode Input",
+        "description": "Expand Lean backslash abbreviations such as \\alpha and \\to while typing.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "infoViewDefaultOpen",
+        "title": "Open InfoView by Default",
+        "description": "Show the split InfoView pane automatically when opening a .lean file.",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  }
+}
